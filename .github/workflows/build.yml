@@ -52,6 +52,13 @@ jobs:
             --password ${{ secrets.PAT_PACKAGE }} 
             --store-password-in-clear-text
 
+      # Paket fails to create this cache itself on a fresh machine
+      - name: Prime Paket Git cache for build-script
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.paket/git/db"
+          git clone --mirror https://github.com/dotnet-websharper/build-script "$HOME/.paket/git/db/build-script"
+
       # The Android SDK is part of the windows-latest image
       - name: Build app
         run: |
@@ -72,7 +79,7 @@ jobs:
       - name: Build Android APK
         run: |
           cd android
-          ./gradlew assembleDebug
+          ./gradlew.bat assembleDebug
         working-directory: ./WebSharper.Capacitor.Sample
 
       # - name: List files
@@ -88,7 +95,7 @@ jobs:
       - name: Build Android APK
         run: |
           cd android
-          ./gradlew assembleRelease
+          ./gradlew.bat assembleRelease
         working-directory: ./WebSharper.Capacitor.Sample
 
       - name: Upload APK
