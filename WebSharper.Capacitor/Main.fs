@@ -1097,11 +1097,11 @@ module Definition =
                     "name", T<string> 
                     "type", FileType.Type
                     "size", T<int> 
-                    "mtime", T<int> 
+                    "mtime", T<float> 
                     "uri", T<string> 
                 ]
                 Optional = [
-                    ("ctime", T<int>) 
+                    ("ctime", T<float>) 
                 ]
             }
 
@@ -1138,11 +1138,11 @@ module Definition =
                     "name", T<string> 
                     "type", FileType.Type
                     "size", T<int> 
-                    "mtime", T<int> 
+                    "mtime", T<float> 
                     "uri", T<string> 
                 ]
                 Optional = [
-                    ("ctime", T<int>) 
+                    ("ctime", T<float>) 
                 ]
             }
 
@@ -1262,7 +1262,7 @@ module Definition =
         let Position =
             Pattern.Config "Position" {
                 Required = [
-                    "timestamp", T<int>
+                    "timestamp", T<float>
                     "coords", Coordinates.Type
                 ]
                 Optional = []
