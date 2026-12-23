@@ -30,12 +30,12 @@ jobs:
         run: npm install
         working-directory: ./WebSharper.Capacitor.Sample
 
-      # Install the latest LTS Java JDK 17 (the current LTS as of 2024)
-      - name: Set up JDK 17
+      # Capacitor 8 needs JDK 21
+      - name: Set up JDK 21
         uses: actions/setup-java@v3
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Install Paket as a .NET Tool
         run: dotnet tool restore
@@ -52,14 +52,7 @@ jobs:
             --password ${{ secrets.PAT_PACKAGE }} 
             --store-password-in-clear-text
 
-      # Install Android SDK with the latest available tools
-      - name: Install Android SDK
-        uses: android-actions/setup-android@v2
-        with:
-          api-level: 34            # Latest Android API level as of 2024
-          build-tools: '34.0.0'    # Corresponding build-tools version
-          ndk: '25.2.9519653'      # Latest stable NDK as of 2024
-
+      # The Android SDK is part of the windows-latest image
       - name: Build app
         run: |
           dotnet paket restore
