@@ -133,7 +133,7 @@ Then open <http://localhost:8080/>. Press the buttons in each card; the activity
 the result of every call, including the expected "not available on this platform" errors for
 native-only APIs.
 
-To run it as an Android app:
+To run it as an Android app, build the sample as above, then (with JDK 21 and Android SDK 36):
 
 ```sh
 cd WebSharper.Capacitor.Sample
@@ -142,7 +142,7 @@ cd android
 ./gradlew assembleDebug
 ```
 
-`capacitor.config.json` points `webDir` at `dist`.
+`capacitor.config.json` points `webDir` at `../dist`. The app needs Android 8 (API level 26) or later.
 
 ## Build from source
 
